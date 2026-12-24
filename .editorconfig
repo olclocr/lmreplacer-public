@@ -1,0 +1,29 @@
+root = true
+
+[*]
+end_of_line = crlf
+insert_final_newline = true
+
+[*.cs]
+charset = utf-8-bom
+
+[*.Designer.cs]
+charset = utf-8-bom
+
+[*.resx]
+charset = utf-8-bom
+
+[*.csproj]
+charset = utf-8-bom
+
+[*.sln]
+charset = utf-8-bom
+
+[*.config]
+charset = utf-8-bom
+
+[*.md]
+charset = utf-8-bom
+
+[*.{js,ts,tsx,jsx,html,css,json}]
+charset = utf-8

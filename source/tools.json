@@ -1,0 +1,10 @@
+[
+  {
+    "id": "acde80a5-a10e-4531-8d1c-13ae258a08b1",
+    "name": "calculate_expression",
+    "description": "Executes javascript code. Use this for math and data processing. Input code must be in 'code' argument.",
+    "parameters_json": "\r\n{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"expression\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"A valid arithmetic expression to evaluate (e.g., '10 * 20 * 0.523'). The expression must contain only numeric values and arithmetic operators.\"\r\n    }\r\n  },\r\n  \"required\": [\"expression\"]\r\n}\r\n",
+    "script_body": "// 1. Parse arguments\r\nvar args = JSON.parse(ArgsJson);\r\n\r\n// 2. Read expression\r\nvar expr = args.expression;\r\n\r\n// 3. Evaluate expression\r\nvar rawResult = eval(expr);\r\n\r\n// 4. Round to one decimal place\r\nvar roundedResult = Math.round(rawResult * 10) / 10;\r\n\r\n// 5. Force one-decimal formatting and RETURN IT\r\nroundedResult.toFixed(1);",
+    "is_active": true
+  }
+]

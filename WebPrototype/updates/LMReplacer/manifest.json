@@ -1,0 +1,46 @@
+{
+    "latest_version":  "1.0.0.0",
+    "published_at":  "2026-07-09T17:54:03+09:00",
+    "release_notes":  "메인 패널 설정 분리와 고정 대상 선택 흐름을 반영했습니다.\n프롬프트 목록 순서 유지, 자동 프롬프트 표시, 최대 토큰 한도 표시를 개선했습니다.\nOCR 프롬프트 라우팅과 도구 사용 제외 옵션을 추가했습니다.\n서버 런타임 프로필 및 관련 API 연동을 보강했습니다.",
+    "mandatory":  false,
+    "required_files":  [
+                           "LMReplacer.exe",
+                           "LMReplacer.exe.config"
+                       ],
+    "build_date":  "2026-12-24T03:00:21.7007710Z",
+    "versions":  [
+                     {
+                         "version":  "1.0.0.0",
+                         "published_at":  "2026-06-19T15:55:23+09:00",
+                         "build_date":  "2026-06-22T00:19:52.6038419Z",
+                         "release_notes":  "Manual update package.",
+                         "mandatory":  false,
+                         "required_files":  [
+                                                "LMReplacer.exe",
+                                                "LMReplacer.exe.config"
+                                            ]
+                     },
+                     {
+                         "version":  "1.0.0.0",
+                         "published_at":  "2026-06-22T14:46:28+09:00",
+                         "build_date":  "2026-06-22T05:46:14.7412371Z",
+                         "release_notes":  "메인 패널 설정 분리와 고정 대상 선택 흐름을 반영했습니다.\n프롬프트 목록 순서 유지, 자동 프롬프트 표시, 최대 토큰 한도 표시를 개선했습니다.\nOCR 프롬프트 라우팅과 도구 사용 제외 옵션을 추가했습니다.\n서버 런타임 프로필 및 관련 API 연동을 보강했습니다.",
+                         "mandatory":  false,
+                         "required_files":  [
+                                                "LMReplacer.exe",
+                                                "LMReplacer.exe.config"
+                                            ]
+                     },
+                     {
+                         "version":  "1.0.0.0",
+                         "published_at":  "2026-07-09T17:54:03+09:00",
+                         "build_date":  "2026-07-08T01:33:04.3941828Z",
+                         "release_notes":  "메인 패널 설정 분리와 고정 대상 선택 흐름을 반영했습니다.\n프롬프트 목록 순서 유지, 자동 프롬프트 표시, 최대 토큰 한도 표시를 개선했습니다.\nOCR 프롬프트 라우팅과 도구 사용 제외 옵션을 추가했습니다.\n서버 런타임 프로필 및 관련 API 연동을 보강했습니다.",
+                         "mandatory":  false,
+                         "required_files":  [
+                                                "LMReplacer.exe",
+                                                "LMReplacer.exe.config"
+                                            ]
+                     }
+                 ]
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LM Replacer Prompts Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <main class="main-container">
+        <aside class="sidebar-primary glass-panel">
+            <div class="logo-area" id="logoHome">
+                <i class="fa-solid fa-bolt logo-icon"></i>
+                <span class="logo-text">LM Replacer <span class="highlight">Hub</span></span>
+            </div>
+            <ul class="filter-list" id="deptFilter">
+                <li class="active" data-filter="all"><i class="fa-solid fa-layer-group"></i> All</li>
+                <li data-filter="일반"><i class="fa-solid fa-hospital"></i> 일반</li>
+                <li data-filter="근골격계"><i class="fa-solid fa-bone"></i> 근골격계</li>
+                <li data-filter="복부계"><i class="fa-solid fa-circle-dot"></i> 복부계</li>
+                <li data-filter="비뇨생식계"><i class="fa-solid fa-venus-mars"></i> 비뇨생식계</li>
+                <li data-filter="소아계"><i class="fa-solid fa-child"></i> 소아계</li>
+                <li data-filter="신경계"><i class="fa-solid fa-brain"></i> 신경계</li>
+                <li data-filter="유방계"><i class="fa-solid fa-ribbon"></i> 유방계</li>
+                <li data-filter="인터벤션"><i class="fa-solid fa-syringe"></i> 인터벤션</li>
+                <li data-filter="흉부계"><i class="fa-solid fa-heart-pulse"></i> 흉부계</li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <ul class="filter-list">
+                    <li id="btnDownload"><i class="fa-solid fa-download"></i> 다운로드</li>
+                    <li id="btnForum"><i class="fa-solid fa-comments"></i> 포럼</li>
+                    <li id="btnManual"><i class="fa-solid fa-book-open"></i> User Manual</li>
+                </ul>
+                <div class="admin-email"><i class="fa-solid fa-envelope"></i> admin@example.org</div>
+            </div>
+        </aside>
+
+        <aside class="sidebar-secondary glass-panel hidden" id="sidebarSecondary">
+            <div class="search-bar sidebar-search">
+                <input type="text" placeholder="Search prompts" id="searchInput">
+            </div>
+            <ul class="filter-list" id="sortFilter">
+                <li class="active" data-sort="newest"><i class="fa-solid fa-clock"></i> Newest</li>
+                <li data-sort="updated"><i class="fa-solid fa-rotate"></i> Updated</li>
+                <li data-sort="total_runs"><i class="fa-solid fa-fire"></i> Total Runs</li>
+                <li data-sort="likes"><i class="fa-solid fa-heart"></i> Most Liked</li>
+            </ul>
+        </aside>
+
+        <section class="content-area">
+            <div class="section-header">
+                <div>
+                    <h2 id="pageTitle">Shared Prompts</h2>
+                </div>
+            </div>
+
+            <div class="prompts-grid" id="promptsGrid"></div>
+
+            <div class="forum-view hidden" id="forumView">
+                <div class="forum-dashboard content-shell">
+                    <div class="forum-topbar">
+                        <div class="forum-filters-row">
+                            <input type="text" id="filterForumTitle" placeholder="제목 검색">
+                            <input type="text" id="filterForumAuthor" placeholder="작성자 검색">
+                            <input type="text" id="filterForumPromptTitle" placeholder="연결 프롬프트 검색">
+                            <select id="filterForumPromptDepartment">
+                                <option value="">전체 (판독계)</option>
+                                <option value="none">없음 (연결안됨)</option>
+                                <option value="일반">일반</option>
+                                <option value="근골격계">근골격계</option>
+                                <option value="복부계">복부계</option>
+                                <option value="비뇨생식계">비뇨생식계</option>
+                                <option value="소아계">소아계</option>
+                                <option value="신경계">신경계</option>
+                                <option value="유방계">유방계</option>
+                                <option value="인터벤션">인터벤션</option>
+                                <option value="흉부계">흉부계</option>
+                            </select>
+                            <input type="hidden" id="filterForumPromptCreator">
+                            <button class="btn-secondary" id="btnForumSearch"><i class="fa-solid fa-magnifying-glass"></i> 검색</button>
+                        </div>
+                    </div>
+
+                    <div class="forum-list" id="forumList"></div>
+                    <div class="forum-footer">
+                        <div class="footer-left"></div>
+                        <div class="forum-pagination" id="forumPagination"></div>
+                        <div class="forum-actions">
+                            <button class="btn-primary" id="btnNewPost"><i class="fa-solid fa-pen"></i> 글쓰기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="forum-detail hidden" id="forumDetailView">
+                <div class="forum-detail-shell content-shell">
+                    <div class="forum-post-detail panel-surface" id="forumPostDetail"></div>
+                    <div class="forum-linked-prompt panel-surface hidden" id="forumLinkedPromptDetail"></div>
+
+                    <div class="forum-comments-section panel-surface" id="forumCommentsSection">
+                        <div class="comments-header">
+                            <h3 class="comments-title">댓글 <span id="commentCount">0</span></h3>
+                        </div>
+
+                        <div class="comments-list" id="commentsList"></div>
+
+                        <div class="comment-write-box">
+                            <div class="comment-compose-row">
+                                <input type="text" id="commentAuthor" placeholder="이름" maxlength="20">
+                                <textarea id="commentContent" placeholder="댓글을 입력하세요" rows="1"></textarea>
+                                <input type="password" id="commentPassword" placeholder="비밀번호" maxlength="30">
+                                <button class="btn-primary btn-comment" id="btnSubmitComment"><i class="fa-solid fa-paper-plane"></i> 등록</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="doc-view hidden" id="manualView">
+                <div class="manual-container content-shell">
+                    <div class="manual-hero panel-surface">
+                        <div class="manual-hero-copy">
+                            <h2>LM Replacer를 빠르게 익히는 가장 짧은 경로</h2>
+                        </div>
+                        <a href="https://github.com/olclocr/lmreplacer-public/releases" id="downloadAppLink" class="btn-primary btn-lg" target="_blank" rel="noreferrer">
+                            <i class="fa-solid fa-download"></i> 최신 버전 다운로드
+                        </a>
+                    </div>
+
+                    <div class="manual-tabs-row">
+                        <button class="manual-tab active" data-doc="PromptGuide.md">기본 가이드 (Prompt)</button>
+                        <button class="manual-tab" data-doc="ToolGuide.md">기술 가이드 (Tool)</button>
+                    </div>
+
+                    <div class="manual-doc-container" id="manualContent">
+                        <div class="loading-doc">문서를 불러오는 중...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay hidden" id="detailModal">
+        <div class="modal-glass">
+            <button class="close-modal" id="closeModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="modal-content-layout">
+                <div class="modal-info">
+                    <div class="modal-info-shell panel-surface">
+                        <div class="modal-header">
+                            <div class="modal-title-row">
+                                <span class="badge" id="modalDept">판독계</span>
+                                <p class="modal-byline">By <span id="modalCreator">Creator</span></p>
+                            </div>
+                            <h2 id="modalTitle">Prompt Title</h2>
+                            <div class="meta-info">
+                                <span><i class="fa-solid fa-calendar-plus"></i> Created <span id="modalDateCreated">Date</span></span>
+                                <span><i class="fa-solid fa-clock-rotate-left"></i> Updated <span id="modalDateUpdated">Date</span></span>
+                                <span><i class="fa-solid fa-play"></i> Runs <span id="modalTotalRuns">0</span></span>
+                                <span class="like-stat"><i class="fa-solid fa-heart"></i> <span id="modalLikeCount">0</span></span>
+                            </div>
+                        </div>
+
+                        <div class="modal-body">
+                            <section class="modal-section">
+                            <p class="inline-meta-line"><strong>Input Text Description</strong><span id="modalDesc" class="modal-description">Description goes here...</span></p>
+                            </section>
+
+                            <section class="modal-section">
+                                <div class="modal-tabs">
+                                    <button class="tab-btn active" data-tab="shared">공유 버전</button>
+                                    <button class="tab-btn" data-tab="last_run" id="tabLastRun">Last Saved</button>
+                                </div>
+                                <div class="code-block tab-content active" id="tab-shared"></div>
+                                <div class="code-block tab-content hidden" id="tab-last_run"></div>
+                            </section>
+
+                            <section class="modal-section border-top">
+                                <p class="inline-meta-line">
+                                    <strong>Configuration Snapshot</strong>
+                                    <span>Model: <span id="modalSharedModel">None</span>, Temperature: <span id="modalSharedTemp">Default</span></span>
+                                </p>
+                            </section>
+
+                            <section class="modal-section">
+                                <p class="inline-meta-line"><strong>Example Input</strong><span class="modal-description" id="modalExampleInput">None</span></p>
+                            </section>
+
+                            <section class="modal-section">
+                                <p class="inline-meta-line"><strong>Arguments</strong><span class="modal-description" id="modalArgs">None</span></p>
+                            </section>
+
+                            <section class="modal-section">
+                                <div class="inline-meta-group">
+                                    <p class="inline-meta-line"><strong>Reasoning</strong><span id="modalReasoningEffort">medium</span></p>
+                                </div>
+                            </section>
+
+                            <section class="modal-section">
+                                <p class="inline-meta-line"><strong>Tools</strong></p>
+                                <div id="modalToolsList" class="tool-chip-container">None</div>
+                                <div id="toolDetailPanel" class="tool-detail-panel hidden">
+                                    <div class="tool-detail-header">
+                                        <h4 id="toolDetailName">Tool Name</h4>
+                                        <p id="toolDetailDesc" class="text-secondary">Tool description...</p>
+                                    </div>
+                                    <div class="tool-detail-body">
+                                        <div class="detail-group">
+                                            <label>Parameters</label>
+                                            <pre class="code-block-small" id="toolDetailParams">{}</pre>
+                                        </div>
+                                        <div class="detail-group">
+                                            <label>Script Body</label>
+                                            <pre class="code-block-small" id="toolDetailScript">None</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                        </div>
+                    </div>
+                    <div class="action-buttons action-buttons-plain">
+                        <button class="btn-secondary btn-lg" id="btnImport">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Import to My App
+                        </button>
+                        
+                        <!-- Modal like button removed: use card-level like toggle only
+                            <i class="fa-solid fa-heart"></i> 좋아요
+                        -->
+                        <button class="btn-secondary" id="btnWriteForumFromPrompt">
+                            <i class="fa-solid fa-pen"></i> 포럼 글쓰기
+                        </button>
+                        <button class="btn-secondary" id="btnReadForumFromPrompt">
+                            <i class="fa-solid fa-comments"></i> 관련 글 보기
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-playground">
+                    <div class="playground-shell panel-surface">
+                        <div class="playground-header">
+                            <h3><i class="fa-solid fa-flask"></i> Live Test</h3>
+                        </div>
+
+                        <div class="playground-settings" id="playgroundSettings">
+                            <div class="setting-pill">
+                                <span class="pill-label">Model</span>
+                                <span class="pill-value" id="activeModel">Loading...</span>
+                            </div>
+                            <div class="setting-pill">
+                                <span class="pill-label">TEMPERATURE</span>
+                                <span class="pill-value" id="activeTemp">Default</span>
+                            </div>
+                            <div class="setting-pill">
+                                <span class="pill-label">REASONING</span>
+                                <span class="pill-value" id="activeEffort">medium</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="testInput">Input Text</label>
+                            <textarea id="testInput" placeholder="Paste sample text here..."></textarea>
+                        </div>
+
+                        <div class="playground-actions">
+                            <button class="btn-text" id="btnClearTest">Clear</button>
+                            <button class="btn-primary" id="btnRunTest"><i class="fa-solid fa-play"></i> Run Prompt</button>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="testResult">Result</label>
+                            <textarea id="testResult" readonly placeholder="Output will appear here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="forumWriteModal">
+        <div class="modal-glass forum-write-modal">
+            <button class="close-modal" id="closeForumWrite" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="forum-write-content">
+                <div class="forum-write-header">
+                    <h2>포럼 글쓰기</h2>
+                </div>
+
+                <div class="forum-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="forumAuthor">이름</label>
+                            <input type="text" id="forumAuthor" placeholder="익명" maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="forumPassword">비밀번호 <span class="required">*</span></label>
+                            <input type="password" id="forumPassword" placeholder="삭제 시 필요" maxlength="30">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forumPromptSelect">프롬프트 카드 연결</label>
+                        <select id="forumPromptSelect">
+                            <option value="">연결 없음 (범용 글)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forumTitle">제목 <span class="required">*</span></label>
+                        <input type="text" id="forumTitle" placeholder="제목을 입력하세요" maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forumContent">내용 <span class="required">*</span></label>
+                        <textarea id="forumContent" placeholder="내용을 입력하세요" rows="10"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forumImages">이미지 첨부</label>
+                        <input type="file" id="forumImages" accept="image/*" multiple>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+
+                    <div class="form-actions justify-end">
+                        <button class="btn-primary" id="btnSubmitPost"><i class="fa-solid fa-paper-plane"></i> 게시</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="safe_rendering.js"></script>
+    <script src="prompt_filtering.js"></script>
+    <script src="app_v2.js"></script>
+</body>
+
+</html>

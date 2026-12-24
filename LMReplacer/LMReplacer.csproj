@@ -1,0 +1,497 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props" Condition="Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4D1959AF-02DF-4E40-B0EF-FD81F7DF7FC8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>LMReplacer</RootNamespace>
+    <AssemblyName>LMReplacer</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <WindowsSdkInstallationFolder Condition="'$(WindowsSdkInstallationFolder)' == ''">$([MSBuild]::GetRegistryValueFromView('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft SDKs\Windows\v10.0', 'InstallationFolder', null, RegistryView.Registry32))</WindowsSdkInstallationFolder>
+    <WindowsSdkProductVersion Condition="'$(WindowsSdkProductVersion)' == ''">$([MSBuild]::GetRegistryValueFromView('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft SDKs\Windows\v10.0', 'ProductVersion', null, RegistryView.Registry32))</WindowsSdkProductVersion>
+    <WindowsSdkWinMdPath Condition="'$(WindowsSdkWinMdPath)' == '' and Exists('$(WindowsSdkInstallationFolder)UnionMetadata\$(WindowsSdkProductVersion)\Windows.winmd')">$(WindowsSdkInstallationFolder)UnionMetadata\$(WindowsSdkProductVersion)\Windows.winmd</WindowsSdkWinMdPath>
+    <WindowsSdkWinMdPath Condition="'$(WindowsSdkWinMdPath)' == '' and Exists('$(WindowsSdkInstallationFolder)UnionMetadata\$(WindowsSdkProductVersion).0\Windows.winmd')">$(WindowsSdkInstallationFolder)UnionMetadata\$(WindowsSdkProductVersion).0\Windows.winmd</WindowsSdkWinMdPath>
+    <FrameworkWindowsRuntimePath Condition="'$(FrameworkWindowsRuntimePath)' == ''">$(WINDIR)\Microsoft.NET\Framework\v4.0.30319\System.Runtime.WindowsRuntime.dll</FrameworkWindowsRuntimePath>
+    <FrameworkInteropWindowsRuntimePath Condition="'$(FrameworkInteropWindowsRuntimePath)' == ''">$(WINDIR)\Microsoft.NET\Framework\v4.0.30319\System.Runtime.InteropServices.WindowsRuntime.dll</FrameworkInteropWindowsRuntimePath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Costura, Version=5.7.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Costura.Fody.5.7.0\lib\netstandard1.0\Costura.dll</HintPath>
+    </Reference>
+    <Reference Include="Jint">
+      <HintPath>..\packages\Jint.4.6.4\lib\net462\Jint.dll</HintPath>
+    </Reference>
+    <Reference Include="Acornima">
+      <HintPath>..\packages\Acornima.1.3.1\lib\net462\Acornima.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.Core">
+      <HintPath>..\packages\NAudio.Core.2.2.1\lib\netstandard2.0\NAudio.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.WinMM">
+      <HintPath>..\packages\NAudio.WinMM.2.2.1\lib\netstandard2.0\NAudio.WinMM.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Polly, Version=7.0.0.0, Culture=neutral, PublicKeyToken=c8a3ffc3f8f825cc, processorArchitecture=MSIL">
+      <HintPath>..\packages\Polly.7.2.3\lib\net472\Polly.dll</HintPath>
+    </Reference>
+    <Reference Include="UIAutomationClient" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="System" />
+    <Reference Include="WpfMath">
+      <HintPath>..\packages\WpfMath.2.1.0\lib\net462\WpfMath.dll</HintPath>
+    </Reference>
+    <Reference Include="XamlMath.Shared">
+      <HintPath>..\packages\XamlMath.Shared.2.1.0\lib\net462\XamlMath.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="Windows">
+      <HintPath>$(WindowsSdkWinMdPath)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.WindowsRuntime">
+      <HintPath>$(FrameworkWindowsRuntimePath)</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.WindowsRuntime">
+      <HintPath>$(FrameworkInteropWindowsRuntimePath)</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="HistoryItem.cs" />
+    <Compile Include="PromptHistoryEntryFactory.cs" />
+    <Compile Include="PromptHistoryDisplayFormatter.cs" />
+    <Compile Include="PromptArgumentValues.cs" />
+    <Compile Include="HistoryService.cs" />
+    <Compile Include="HotkeyManager.cs" />
+    <Compile Include="ClipboardController.cs" />
+    <Compile Include="ClipboardPlaceholderResolver.cs" />
+    <Compile Include="ClipboardSnapshot.cs" />
+    <Compile Include="ClipboardSnapshotFactory.cs" />
+    <Compile Include="CommonActionService.cs" />
+    <Compile Include="PromptExecutionContextHelpers.cs" />
+    <Compile Include="ApplicationDefaultSettings.cs" />
+    <Compile Include="ApplicationUpdateService.cs" />
+    <Compile Include="ApplicationVersionInfo.cs" />
+    <Compile Include="TaskbarPinService.cs" />
+    <Compile Include="DefaultSettingsBundle.cs" />
+    <Compile Include="DefaultSettingsHubClient.cs" />
+    <Compile Include="DefaultSettingsProvider.cs" />
+    <Compile Include="DefaultSettingsFactory.cs" />
+    <Compile Include="DesignTimeHelper.cs" />
+    <Compile Include="BorderlessResizeHitTester.cs" />
+    <Compile Include="CenteredEllipsisLabel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FixedBorderButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="MainPanelCoordinator.cs" />
+    <Compile Include="MainPanelExternalTargetContext.cs" />
+    <Compile Include="MainPanelExternalTargetTracker.cs" />
+    <Compile Include="MainPanelPinnedTargetResolver.cs" />
+    <Compile Include="MainPanelSettings.cs" />
+    <Compile Include="MainPanelSettingsService.cs" />
+    <Compile Include="MainPanelMenuGeometry.cs" />
+    <Compile Include="MainPanelControlForm.MenuLayout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainPanelControlForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainPanelControlForm.Appearance.cs">
+      <DependentUpon>MainPanelControlForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainPanelTransparentButtonSurface.cs" />
+    <Compile Include="ScreenColorPickerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainPanelCaptureAreaSelectionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainPanelOverlayForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainPanelOcrCaptureController.cs" />
+    <Compile Include="MainPanelPinnedTargetMarkerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PinnedControlTextService.cs" />
+    <Compile Include="PinnedControlTextWorker.cs" />
+    <Compile Include="PinnedTargetSelectionService.cs" />
+    <Compile Include="MainPanelPromptSelectionItem.cs" />
+    <Compile Include="MainPanelState.cs" />
+    <Compile Include="MainPanelSttOperationController.cs" />
+    <Compile Include="MainPanelSttActionResult.cs" />
+    <Compile Include="MainPanelSttTransportEvents.cs" />
+    <Compile Include="MainPanelViewState.cs" />
+    <Compile Include="MainPanelWindowPlacement.cs" />
+    <Compile Include="MainPanelWindowLayerState.cs" />
+    <Compile Include="MainPanelWindowLayerController.cs" />
+    <Compile Include="PromptDropDownButton.Caption.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="PromptDropDownButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="TransientMenuInput.cs" />
+    <Compile Include="PromptDropDownPopupForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SttTranscriptionOptions.cs" />
+    <Compile Include="SttCaptureService.cs" />
+    <Compile Include="SttLogService.cs" />
+    <Compile Include="SttPromptRunner.cs" />
+    <Compile Include="SttProtocolModels.cs" />
+    <Compile Include="SttSessionBuffer.cs" />
+    <Compile Include="SttSettings.cs" />
+    <Compile Include="SttSettingsService.cs" />
+    <Compile Include="SttWebSocketAdapter.cs" />
+    <Compile Include="SttWebSocketClient.cs" />
+    <Compile Include="SttWebSocketClient.Transport.cs" />
+    <Compile Include="LoggingService.cs" />
+    <Compile Include="DiagnosticMessageBox.cs" />
+    <Compile Include="WindowManager.cs" />
+    <Compile Include="ToolItem.cs" />
+    <Compile Include="ToolAccessPolicy.cs" />
+    <Compile Include="ToolArgumentValidator.cs" />
+    <Compile Include="ToolDefinitionValidator.cs" />
+    <Compile Include="PseudoToolCallNormalizer.cs" />
+    <Compile Include="ToolParameterSchemaValidator.cs" />
+    <Compile Include="ToolScriptExecutor.cs" />
+    <Compile Include="UpdatePromptForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="IpcServer.cs" />
+    <Compile Include="IMainPanelViewActions.cs" />
+    <Compile Include="AutoPromptSelectionDefinition.cs" />
+    <Compile Include="AutoPromptSelectionPromptBuilder.cs" />
+    <Compile Include="PromptExecutionService.cs" />
+    <Compile Include="FollowingActionSelectionProtocol.cs" />
+    <Compile Include="PromptExecutionSession.cs" />
+    <Compile Include="ClipboardManager.cs" />
+    <Compile Include="WebHubBannerService.cs" />
+    <Compile Include="WorkspaceFileIoService.cs" />
+    <Compile Include="WorkspacePathPolicy.cs" />
+    <Compile Include="Form1.Host.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.cs">
+      <DependentUpon>Form1.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.Host.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalHotkey.cs" />
+    <Compile Include="WindowsShortcutPolicy.cs" />
+    <Compile Include="ManagementHubClient.cs" />
+    <Compile Include="PromptHubSharePayloadBuilder.cs" />
+    <Compile Include="OpenAiApiResponse.cs" />
+    <Compile Include="OpenAiApiService.cs" />
+    <Compile Include="OpenAiHttpResult.cs" />
+    <Compile Include="OpenAiModelRequestOptions.cs" />
+    <Compile Include="OpenAiRequestBuilder.cs" />
+    <Compile Include="MathEvaluator.cs" />
+    <Compile Include="OcrExceptions.cs" />
+    <Compile Include="OcrPromptRouting.cs" />
+    <Compile Include="OcrProcessingService.cs" />
+    <Compile Include="PopupForm.Host.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MarkdownTextRenderer.cs" />
+    <Compile Include="LatexMathRenderer.cs" />
+    <Compile Include="PopupForm.Markdown.cs">
+      <DependentUpon>PopupForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PopupForm.cs">
+      <DependentUpon>PopupForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PopupForm.ResultChatExtension.cs">
+      <DependentUpon>PopupForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ResultChatForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ResultChatForm.Designer.cs">
+      <DependentUpon>ResultChatForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ResultChatSession.cs" />
+    <Compile Include="ResultChatSeedBuilder.cs" />
+    <Compile Include="PopupUiState.cs" />
+    <Compile Include="PopupUiStateService.cs" />
+    <Compile Include="OptimizeLoopForm.Host.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OptimizeLoopForm.cs">
+      <DependentUpon>OptimizeLoopForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OptimizeLoopForm.Designer.cs">
+      <DependentUpon>OptimizeLoopForm.Host.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PopupForm.Designer.cs">
+      <DependentUpon>PopupForm.Host.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="PromptHubClientBase.cs" />
+    <Compile Include="PromptHubResult.cs" />
+    <Compile Include="PromptHubImportModels.cs" />
+    <Compile Include="PromptHubImportPayloadParser.cs" />
+    <Compile Include="PromptHubImportPolicy.cs" />
+    <Compile Include="PromptHubImportService.cs" />
+    <Compile Include="PromptShareStateTransition.cs" />
+    <Compile Include="PromptHubImportReviewDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PromptItem.cs" />
+    <Compile Include="PromptArgumentDisplayFormatter.cs" />
+    <Compile Include="RegexTagPreviewFormatter.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="CaptureForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserIdInputDialog.Host.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserIdInputDialog.cs">
+      <DependentUpon>UserIdInputDialog.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserIdInputDialog.Designer.cs">
+      <DependentUpon>UserIdInputDialog.Host.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OcrService.cs" />
+    <Compile Include="OcrImagePreparation.cs" />
+    <Compile Include="RagInputDialog.Host.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RagInputDialog.cs">
+      <DependentUpon>RagInputDialog.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RagInputDialog.Designer.cs">
+      <DependentUpon>RagInputDialog.Host.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RuntimeHubClient.cs" />
+    <Compile Include="SystemPromptCatalog.cs" />
+    <Compile Include="SettingForm.SystemPrompts.cs">
+      <DependentUpon>SettingForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ServerSettings.cs" />
+    <Compile Include="SettingForm.Host.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SettingForm.MainPanel.cs">
+      <DependentUpon>SettingForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PromptRefinementPromptBuilder.cs" />
+    <Compile Include="PromptOptimizationRequestBuilder.cs" />
+    <Compile Include="PromptOptimizationReportFile.cs" />
+    <Compile Include="PromptOptimizationResponseParser.cs" />
+    <Compile Include="SettingForm.cs">
+      <DependentUpon>SettingForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SettingForm.Designer.cs">
+      <DependentUpon>SettingForm.Host.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SettingService.cs" />
+    <Compile Include="AtomicSettingsFileWriter.cs" />
+    <Compile Include="FailedSettingsFileRecovery.cs" />
+    <Compile Include="SettingsSecretCodec.cs" />
+    <Compile Include="PromptSettingsMigration.cs" />
+    <Compile Include="GuideDocumentService.cs" />
+    <Compile Include="GuideForm.Host.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GuideForm.cs">
+      <DependentUpon>GuideForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GuideForm.Designer.cs">
+      <DependentUpon>GuideForm.Host.cs</DependentUpon>
+    </Compile>
+    <Content Include="app.ico" />
+    <EmbeddedResource Include="ApplicationUpdater.ps1" />
+    <Compile Include="SplashForm.Host.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SplashForm.cs">
+      <DependentUpon>SplashForm.Host.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SplashForm.Designer.cs">
+      <DependentUpon>SplashForm.Host.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.Host.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GuideForm.resx">
+      <DependentUpon>GuideForm.Host.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OptimizeLoopForm.resx">
+      <DependentUpon>OptimizeLoopForm.Host.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PopupForm.resx">
+      <DependentUpon>PopupForm.Host.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ResultChatForm.resx">
+      <DependentUpon>ResultChatForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="RagInputDialog.resx">
+      <DependentUpon>RagInputDialog.Host.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SettingForm.resx">
+      <DependentUpon>SettingForm.Host.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="SplashForm.Host.resx">
+      <DependentUpon>SplashForm.Host.cs</DependentUpon>
+    </None>
+    <EmbeddedResource Include="SplashForm.resx">
+      <DependentUpon>SplashForm.Host.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\source\**\*">
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="App.config" />
+    <None Include="app.manifest" />
+    <None Include="PopupForm.Host.resx">
+      <DependentUpon>PopupForm.Host.cs</DependentUpon>
+    </None>
+    <None Include="SettingForm.Host.resx">
+      <DependentUpon>SettingForm.Host.cs</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="FodyWeavers.xml" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="CleanReleaseOutputDirectory" BeforeTargets="PrepareForBuild" Condition="'$(Configuration)' == 'Release' And '$(DesignTimeBuild)' != 'true'">
+    <RemoveDir Directories="$(OutputPath)" Condition="Exists('$(OutputPath)')" />
+  </Target>
+  <Target Name="GenerateEmbeddedBuildInfo" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <GeneratedBuildInfoPath>$(IntermediateOutputPath)BuildInfo.g.cs</GeneratedBuildInfoPath>
+      <GeneratedBuildTimestampUtc>$([System.DateTime]::UtcNow.ToString("o"))</GeneratedBuildTimestampUtc>
+    </PropertyGroup>
+    <ItemGroup>
+      <EmbeddedBuildInfoLine Include="// &lt;auto-generated /&gt;" />
+      <EmbeddedBuildInfoLine Include="namespace LMReplacer" />
+      <EmbeddedBuildInfoLine Include="{" />
+      <EmbeddedBuildInfoLine Include="    internal static class EmbeddedBuildInfo" />
+      <EmbeddedBuildInfoLine Include="    {" />
+      <EmbeddedBuildInfoLine Include="        internal const string BuildTimestampUtc = &quot;$(GeneratedBuildTimestampUtc)&quot;%3B" />
+      <EmbeddedBuildInfoLine Include="    }" />
+      <EmbeddedBuildInfoLine Include="}" />
+    </ItemGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <WriteLinesToFile File="$(GeneratedBuildInfoPath)" Lines="@(EmbeddedBuildInfoLine)" Overwrite="true" Encoding="UTF-8" />
+    <ItemGroup>
+      <Compile Include="$(GeneratedBuildInfoPath)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="ValidateWindowsRuntimeReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(WindowsSdkWinMdPath)')" Text="Windows SDK metadata was not found at '$(WindowsSdkWinMdPath)'. Install the Windows 10/11 SDK or run scripts\build_release.ps1, which discovers the installed SDK." />
+    <Error Condition="!Exists('$(FrameworkWindowsRuntimePath)')" Text="System.Runtime.WindowsRuntime.dll was not found at '$(FrameworkWindowsRuntimePath)'." />
+    <Error Condition="!Exists('$(FrameworkInteropWindowsRuntimePath)')" Text="System.Runtime.InteropServices.WindowsRuntime.dll was not found at '$(FrameworkInteropWindowsRuntimePath)'." />
+  </Target>
+  <Import Project="..\packages\Fody.6.5.5\build\Fody.targets" Condition="Exists('..\packages\Fody.6.5.5\build\Fody.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Fody.6.5.5\build\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Fody.6.5.5\build\Fody.targets'))" />
+    <Error Condition="!Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props'))" />
+    <Error Condition="!Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets'))" />
+    <Error Condition="!Exists('..\packages\NETStandard.Library.2.0.3\build\netstandard2.0\NETStandard.Library.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\NETStandard.Library.2.0.3\build\netstandard2.0\NETStandard.Library.targets'))" />
+  </Target>
+  <Import Project="..\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets" Condition="Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets')" />
+  <Import Project="..\packages\NETStandard.Library.2.0.3\build\netstandard2.0\NETStandard.Library.targets" Condition="Exists('..\packages\NETStandard.Library.2.0.3\build\netstandard2.0\NETStandard.Library.targets')" />
+</Project>
